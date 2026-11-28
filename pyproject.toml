@@ -1,0 +1,29 @@
+[project]
+name = "saloniq-mcp"
+version = "1.1.0"
+description = "Connect SalonIQ to Claude Code, ChatGPT and any AI agent through Cotlet.dev, a hosted MCP server. No SalonIQ API key needed."
+readme = "README.md"
+license = "Elastic-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Cotlet.dev", email = "contact@cotlet.dev" }]
+keywords = ["saloniq", "saloniq api", "saloniq mcp", "mcp server", "claude", "chatgpt", "ai agent", "cotlet"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Office/Business"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://cotlet.dev/integrations/mcp/saloniq?utm_source=pypi&utm_medium=package&utm_campaign=saloniq"
+Source = "https://github.com/cotlet-connect/saloniq-mcp"
+
+[project.scripts]
+saloniq-mcp = "saloniq_agent:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel.force-include]
+"saloniq_agent.py" = "saloniq_agent.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["saloniq_agent.py", "README.md", "LICENSE", "mcp.json", "Dockerfile", "glama.json", "skills", "examples", ".cursor"]
